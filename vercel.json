@@ -2,7 +2,8 @@
   "framework": "nextjs",
   "git": {
     "deploymentEnabled": {
-      "codex/kuul-reconstructor-1kg-url": false
+      "codex/kuul-reconstructor-1kg-url": false,
+      "codex/fantasy-nails-integracion-auditada": false
     }
   },
   "regions": [

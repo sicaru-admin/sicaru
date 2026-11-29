@@ -1,7 +1,7 @@
 {
   "package.json": "71616a807da8c4e8abfe2098f2e557a0b41163ffc467e2c537326c4813071065",
   "package-lock.json": "a09650f9cfc87ecc99d914d460ee5c2e566c397c69fba789ab324f59044c0390",
-  "vercel.json": "882cc04689e94a533d25fc4137c834044b112ac1f7cea5b25a7c725574c3daa7",
+  "vercel.json": "64d9e7f48eb444366c256241f79fdb4761e08f5ec26afbc7d3c1607cd6d88ac1",
   "src/lib/catalog-mode.ts": "7deea7e4204d3de9abbc98e759140c3eae8572b2d49abb4501d21a471084042f",
   "src/lib/data/products.ts": "39eb12bac861b78d80bc3481b81a1acaefd7ee007512cbee52a3e23038e3b1a4",
   "src/lib/data/collections.ts": "430af0cd6890f78fa0e6496fa4a4fb465d72d93b8059d7369855b499e415f9e5",

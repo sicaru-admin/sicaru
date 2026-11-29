@@ -143,7 +143,10 @@ test("Color System keeps its existing status, destination and query handling", a
   assert.match(response.headers.get("cache-control"), /no-store/);
 });
 
-test("the delivery branch disables automatic deployments only for this PR", () => {
+test("the review branches each disable automatic deployment without changing other branches", () => {
   const vercel = JSON.parse(readFileSync(new URL("../vercel.json", import.meta.url), "utf8"));
-  assert.deepEqual(vercel.git, { deploymentEnabled: { "codex/kuul-reconstructor-1kg-url": false } });
+  assert.deepEqual(vercel.git, { deploymentEnabled: {
+    "codex/kuul-reconstructor-1kg-url": false,
+    "codex/fantasy-nails-integracion-auditada": false,
+  } });
 });
