@@ -1,4 +1,5 @@
 import { CATALOG_MODE } from "@/lib/catalog-mode";
+import { STORE } from "@/lib/constants/store";
 import Link from "next/link";
 import { BrandWordmark } from "./BrandWordmark";
 
@@ -81,7 +82,9 @@ export function Footer() {
                 ))}
               </ul>
               <p className="mt-4 text-sm leading-6 text-[#efe7dd]/85">
-                Cadereyta Jiménez, Nuevo León
+                <a href={STORE.googleMapsPlaceUrl} target="_blank" rel="noopener noreferrer">
+                  {STORE.address.full}
+                </a>
               </p>
             </div>
           </div>
