@@ -195,7 +195,7 @@ export function SearchModal({
         return [title, ...filtered].slice(0, 5);
       });
       onClose();
-      router.push(`/productos/${handle}`);
+      router.push(`/productos/${handle}?desde=busqueda`);
     },
     [onClose, router]
   );

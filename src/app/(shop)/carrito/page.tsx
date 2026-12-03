@@ -132,6 +132,8 @@ export default function CarritoPage() {
                   </Link>
                   <a
                     href={getCartWhatsAppHref(cart.items)}
+                    data-wa-source="carrito"
+                    data-wa-variants={[...new Set(cart.items.map((item) => item.variant_id))].slice(0, 12).join(",")}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="mt-6 block w-full rounded-full bg-[#25D366] py-3 text-center text-lg font-semibold text-white transition-colors hover:bg-[#1fb558]"

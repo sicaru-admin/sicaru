@@ -63,6 +63,9 @@ export function RetailProductCard({ product, disableVerifiedPhoto = false }: { p
               <p className="mb-2 text-xs leading-4 text-[#2e2b2b]/65">{availabilityMessage}</p>
               <a
                 href={getProductWhatsAppHref(product, variant?.id)}
+                data-wa-source="catalogo"
+                data-wa-product={product.handle}
+                data-wa-variants={variant?.id}
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={`Consultar ${product.title} por WhatsApp`}

@@ -60,7 +60,7 @@ export default function ContactoPage() {
                 <div className="flex items-start gap-3">
                   <MessageCircle className="mt-0.5 h-5 w-5 shrink-0 text-sicaru-purple-600" aria-hidden="true" />
                   <a
-                    href={`https://wa.me/${STORE.whatsapp}`}
+                    href={`https://wa.me/${STORE.whatsapp}`} data-wa-source="contacto"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="text-sm text-sicaru-purple-600 underline hover:text-sicaru-purple-800"
@@ -104,7 +104,7 @@ export default function ContactoPage() {
                   Escríbenos para consultar productos, disponibilidad, precio y envío por DHL.
           </p>
           <a
-            href="https://wa.me/528281136652"
+            href="https://wa.me/528281136652" data-wa-source="contacto"
             target="_blank"
             rel="noopener noreferrer"
             className="mt-6 inline-block rounded-full bg-white px-8 py-3 font-semibold text-[#25D366] transition-colors hover:bg-white/90"

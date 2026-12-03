@@ -269,6 +269,9 @@ export function ProductActions({ product, renderExperience }: ProductActionsProp
 
         <a
           href={getProductWhatsAppHref(product, selectedVariant?.id)}
+          data-wa-source="ficha"
+          data-wa-product={product.handle}
+          data-wa-variants={selectedVariant?.id}
           target="_blank"
           rel="noopener noreferrer"
           className="flex min-h-11 w-full items-center justify-center gap-2 border border-[#7f6d8a] px-8 py-3 text-base font-semibold text-[#7f6d8a] transition-colors duration-200 hover:bg-[#f5f1eb] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#9b89a8]"
