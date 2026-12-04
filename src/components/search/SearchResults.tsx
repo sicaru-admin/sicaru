@@ -47,7 +47,7 @@ export function SearchResultsGrid() {
         {hits.map((hit) => (
           <Link
             key={hit.objectID}
-            href={`/productos/${hit.handle}`}
+            href={`/productos/${hit.handle}?desde=busqueda`}
             className="group block overflow-hidden rounded-xl bg-white shadow-sm transition-shadow hover:shadow-md"
           >
             <div className="relative aspect-square overflow-hidden bg-gray-100">

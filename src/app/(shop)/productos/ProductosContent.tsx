@@ -172,7 +172,7 @@ export function ProductosContent({
         ) : (
           <div className="grid grid-cols-2 gap-2.5 sm:gap-4 lg:grid-cols-4">
             {filteredProducts.map((product) => (
-              <ProductCatalogCard key={product.id} product={product} />
+              <ProductCatalogCard key={product.id} product={product} fromSearch={hasQuery} />
             ))}
           </div>
         )}
