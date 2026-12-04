@@ -3,6 +3,8 @@ import { Libre_Bodoni, Poppins } from "next/font/google";
 import "./globals.css";
 import { CartProvider } from "@/components/cart/CartProvider";
 import { AuthProvider } from "@/components/auth/AuthProvider";
+import { isWhatsAppMeasurementEnabled } from "@/lib/whatsapp-measurement";
+import { WhatsAppClicks } from "@/components/analytics/WhatsAppClicks";
 import { WebVitals } from "@/components/analytics/WebVitals";
 import { NavigationProgress } from "@/components/ui/NavigationProgress";
 import { BrowserCacheReset } from "@/components/system/BrowserCacheReset";
@@ -57,6 +59,7 @@ export default function RootLayout({
         </AuthProvider>
         <BrowserCacheReset />
         <WebVitals />
+        {isWhatsAppMeasurementEnabled() && <WhatsAppClicks />}
       </body>
     </html>
   );
