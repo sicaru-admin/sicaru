@@ -83,5 +83,10 @@
         }
       ]
     }
-  ]
+  ],
+  "git": {
+    "deploymentEnabled": {
+      "codex/catalog-visibility-cache": false
+    }
+  }
 }
