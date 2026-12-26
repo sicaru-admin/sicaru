@@ -7,7 +7,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ChevronRight } from "lucide-react";
 import { getProductByHandle, getProducts } from "@/lib/data/products";
-import { CURE_ME, isCureMeHandle } from "@/lib/kuul-cure-me";
+import { isCureMeHandle } from "@/lib/kuul-cure-me";
 import { ProductExperience } from "@/components/product/ProductExperience";
 import { ProductTabs } from "@/components/product/ProductTabs";
 import { RelatedProducts } from "@/components/product/RelatedProducts";
@@ -60,16 +60,14 @@ export async function generateMetadata({
       product.description ||
       `Compra ${product.title} en Distribuidora Sicarú`;
 
-    const canonical = product.id === CURE_ME.productId && isCureMeHandle(product.handle)
-      ? `/productos/${product.handle}`
-      : undefined;
+    const canonical = `/productos/${product.handle}`;
 
     return {
       title: product.title,
       description,
-      ...(canonical && { alternates: { canonical } }),
+      alternates: { canonical },
       openGraph: {
-        ...(canonical && { url: canonical }),
+        url: canonical,
         title: `${product.title}${!CATALOG_MODE && priceStr ? ` — ${priceStr}` : ""}`,
         description,
         images: product.thumbnail ? [{ url: product.thumbnail }] : undefined,
