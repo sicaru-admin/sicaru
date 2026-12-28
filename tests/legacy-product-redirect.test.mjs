@@ -145,8 +145,5 @@ test("Color System keeps its existing status, destination and query handling", a
 
 test("the delivery branch disables automatic deployments only for this PR", () => {
   const vercel = JSON.parse(readFileSync(new URL("../vercel.json", import.meta.url), "utf8"));
-  assert.deepEqual(vercel.git, { deploymentEnabled: {
-    "codex/kuul-reconstructor-1kg-url": false,
-    "codex/canonicals-catalogo-2027": false,
-  } });
+  assert.deepEqual(vercel.git, { deploymentEnabled: { "codex/kuul-reconstructor-1kg-url": false } });
 });

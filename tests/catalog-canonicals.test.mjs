@@ -24,6 +24,8 @@ const compile = (name, getProductByHandle) => {
     require(name) {
       if (name === "@/lib/data/products") return { getProductByHandle };
       if (name === "@/lib/catalog-mode") return { CATALOG_MODE: true };
+      if (name === "react") return { cache: (read) => read };
+      if (name === "next/navigation") return { notFound: () => { throw new Error("fixture 404"); } };
       return {};
     },
   });
@@ -52,10 +54,17 @@ test("a product and its selected variant use the handle from Store API", async (
   }
 });
 
-test("unresolved and unavailable products have no invented canonical", async () => {
-  for (const load of [async () => null, async () => { throw new Error("isolated fixture unavailable"); }]) {
-    const { generateMetadata } = compile("(shop)/productos/[handle]/page.tsx", load);
-    const meta = await generateMetadata({ params: Promise.resolve({ handle: fixture.handle }) });
-    assert.equal(meta.alternates, undefined);
-  }
+test("metadata and rendering use notFound for confirmed absence", async () => {
+  const route = compile("(shop)/productos/[handle]/page.tsx", async () => null);
+  const params = { params: Promise.resolve({ handle: fixture.handle }) };
+  await assert.rejects(route.generateMetadata(params), /fixture 404/);
+  await assert.rejects(route.default(params), /fixture 404/);
+});
+
+test("Store API failure never becomes notFound or gets an invented canonical", async () => {
+  const load = async () => { throw new Error("isolated fixture unavailable"); };
+  const route = compile("(shop)/productos/[handle]/page.tsx", load);
+  const params = { params: Promise.resolve({ handle: fixture.handle }) };
+  assert.equal((await route.generateMetadata(params)).alternates, undefined);
+  await assert.rejects(route.default(params), /isolated fixture unavailable/);
 });

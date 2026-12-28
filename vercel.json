@@ -2,8 +2,7 @@
   "framework": "nextjs",
   "git": {
     "deploymentEnabled": {
-      "codex/kuul-reconstructor-1kg-url": false,
-      "codex/canonicals-catalogo-2027": false
+      "codex/kuul-reconstructor-1kg-url": false
     }
   },
   "regions": [

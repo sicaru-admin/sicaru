@@ -1,7 +1,6 @@
 import { getBrandSearchHref } from "@/lib/brand-navigation";
-import { CatalogUnavailable } from "@/components/products/CatalogUnavailable";
 import { CATALOG_MODE } from "@/lib/catalog-mode";
-import { Suspense } from "react";
+import { cache, Suspense } from "react";
 import { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -20,6 +19,9 @@ import {
 } from "@/lib/schema";
 
 export const revalidate = 300;
+
+// Resolve the same Store API result for metadata and the page in this render.
+const readProduct = cache(getProductByHandle);
 
 export async function generateStaticParams() {
   try {
@@ -40,47 +42,46 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { handle } = await params;
 
+  let product;
   try {
-    const product = await getProductByHandle(handle);
-
-    if (!product) {
-      return { title: "Producto no encontrado" };
-    }
-
-    const price = product.variants?.[0]?.calculated_price;
-    const priceStr =
-      price?.calculated_amount != null
-        ? new Intl.NumberFormat("es-MX", {
-            style: "currency",
-            currency: price.currency_code || "MXN",
-          }).format(price.calculated_amount)
-        : undefined;
-
-    const description =
-      product.description ||
-      `Compra ${product.title} en Distribuidora Sicarú`;
-
-    const canonical = `/productos/${product.handle}`;
-
-    return {
-      title: product.title,
-      description,
-      alternates: { canonical },
-      openGraph: {
-        url: canonical,
-        title: `${product.title}${!CATALOG_MODE && priceStr ? ` — ${priceStr}` : ""}`,
-        description,
-        images: product.thumbnail ? [{ url: product.thumbnail }] : undefined,
-      },
-      other: CATALOG_MODE ? undefined : {
-        "product:price:amount":
-          price?.calculated_amount?.toString() ?? "",
-        "product:price:currency": price?.currency_code || "MXN",
-      },
-    };
+    product = await readProduct(handle);
   } catch {
     return { title: "Producto — Distribuidora Sicarú" };
   }
+
+  if (!product) notFound();
+
+  const price = product.variants?.[0]?.calculated_price;
+  const priceStr =
+    price?.calculated_amount != null
+      ? new Intl.NumberFormat("es-MX", {
+          style: "currency",
+          currency: price.currency_code || "MXN",
+        }).format(price.calculated_amount)
+      : undefined;
+
+  const description =
+    product.description ||
+    `Compra ${product.title} en Distribuidora Sicarú`;
+
+  const canonical = `/productos/${product.handle}`;
+
+  return {
+    title: product.title,
+    description,
+    alternates: { canonical },
+    openGraph: {
+      url: canonical,
+      title: `${product.title}${!CATALOG_MODE && priceStr ? ` — ${priceStr}` : ""}`,
+      description,
+      images: product.thumbnail ? [{ url: product.thumbnail }] : undefined,
+    },
+    other: CATALOG_MODE ? undefined : {
+      "product:price:amount":
+        price?.calculated_amount?.toString() ?? "",
+      "product:price:currency": price?.currency_code || "MXN",
+    },
+  };
 }
 
 function RelatedSkeleton() {
@@ -114,16 +115,10 @@ export default async function ProductDetailPage({
 }) {
   const { handle } = await params;
 
-  let product;
-  try {
-    product = await getProductByHandle(handle);
-  } catch {
-    return <CatalogUnavailable title="No pudimos cargar este producto." />;
-  }
-
-  if (!product) {
-    notFound();
-  }
+  // Resolve the product above any streaming boundary so Next can send the HTTP status.
+  // The shop error boundary handles Store API failures as server errors.
+  const product = await readProduct(handle);
+  if (!product) notFound();
 
   const brandName = product.collection?.title;
   const collectionId = product.collection?.id;

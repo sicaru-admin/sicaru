@@ -336,6 +336,14 @@ try {
       console.log("PASS: installed app evicts stale worker/cache and preserves cart.");
     }
 
+    if (width === 390) {
+      const missing = await context.request.get(`${baseUrl}/productos/producto-ausente-fixture`);
+      assert.equal(missing.status(), 404);
+      const markup = await missing.text();
+      assert.match(markup, /<meta[^>]*name="robots"[^>]*content="noindex"/);
+      assert.doesNotMatch(markup, /<link[^>]*rel="canonical"/);
+    }
+
     offline = true;
     await page.goto(baseUrl, { waitUntil: "networkidle" });
     await page.getByTestId("featured-recovery").waitFor();
@@ -348,10 +356,18 @@ try {
     assert.ok(await catalogUnavailable.getByRole("heading", { name: "No pudimos cargar el catálogo por ahora" }).isVisible());
     assert.ok(await catalogUnavailable.getByRole("link", { name: "Consultar por WhatsApp" }).isVisible());
     assert.equal(await page.getByText("0 productos en el catálogo").count(), 0);
-    if (width === 390) for (const path of ["/productos/backend-offline", "/categorias/backend-offline", "/marcas/backend-offline"]) {
-      await page.goto(`${baseUrl}${path}`, { waitUntil: "networkidle" });
-      await page.getByRole("heading", { name: /No pudimos cargar este producto|Esta selección no está disponible/ }).waitFor();
+    if (width === 390) {
+      const unavailableProduct = await page.goto(`${baseUrl}/productos/backend-offline`, { waitUntil: "networkidle" });
+      assert.equal(unavailableProduct.status(), 500);
+      await page.getByRole("heading", { name: "No pudimos cargar esta página." }).waitFor();
+      assert.equal(await page.locator('link[rel="canonical"]').count(), 0);
       assert.equal(await page.getByText(/Application error|server-side exception|Backend offline for test/).count(), 0);
+
+      for (const path of ["/categorias/backend-offline", "/marcas/backend-offline"]) {
+        await page.goto(`${baseUrl}${path}`, { waitUntil: "networkidle" });
+        await page.getByRole("heading", { name: /Esta selección no está disponible/ }).waitFor();
+        assert.equal(await page.getByText(/Application error|server-side exception|Backend offline for test/).count(), 0);
+      }
     }
     assert.deepEqual(pageErrors, []);
     await context.close();
