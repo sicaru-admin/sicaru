@@ -46,14 +46,32 @@ test("an unresponsive backend has a bounded timeout", async () => {
 });
 
 test("product lookup distinguishes a missing product from a backend failure", async () => {
-  let offline = false;
+  let result = { products: [], count: 0 };
   const sdk = { store: {
     region: { list: async () => ({ regions: [{ id: "reg_mx", currency_code: "mxn" }] }) },
-    product: { list: async () => { if (offline) throw new Error("offline"); return { products: [] }; } },
+    product: { list: async () => { if (result instanceof Error) throw result; return result; } },
   } };
   const data = await loadDataModule("lib/data/products", sdk);
-  assert.equal(await data.getProductByHandle("missing"), null);
-  offline = true;
+  assert.equal(await data.getProductByHandle("existing"), null);
+
+  const exact = { id: "prod_existing", handle: "existing" };
+  result = { products: [exact], count: 1 };
+  assert.equal(await data.getProductByHandle("existing"), exact);
+
+  for (const ambiguous of [
+    { products: [] },
+    { products: [], count: 1 },
+    { products: [exact], count: 0 },
+    { products: [exact], count: 2 },
+    { products: [{ ...exact, handle: "different" }], count: 1 },
+    { products: [{ handle: "existing" }], count: 1 },
+    { products: [{ ...exact, id: 123 }], count: 1 },
+  ]) {
+    result = ambiguous;
+    await assert.rejects(data.getProductByHandle("existing"), /Invalid product response/);
+  }
+
+  result = new Error("offline");
   await assert.rejects(data.getProductByHandle("existing"), /offline/);
 });
 

@@ -20,7 +20,7 @@ export async function getProducts(
 
 export async function getProductByHandle(handle: string) {
   const region = await getMexicoRegion();
-  const { products } = await catalogRequest(() => sdk.store.product.list({
+  const { products, count } = await catalogRequest(() => sdk.store.product.list({
     handle,
     limit: 1,
     fields: "*variants.calculated_price,+images.variants.id,+variants.inventory_quantity,+variants.metadata,+metadata",
@@ -28,7 +28,15 @@ export async function getProductByHandle(handle: string) {
   }));
 
   if (!Array.isArray(products)) throw new Error("Invalid product response");
-  return products[0] || null;
+  if (count === 0 && products.length === 0) return null;
+
+  const product = products[0];
+  if (count !== 1 || products.length !== 1 || product?.handle !== handle ||
+      typeof product.id !== "string" || !product.id) {
+    throw new Error("Invalid product response");
+  }
+
+  return product;
 }
 
 export async function getProductsByCollection(collectionId: string) {

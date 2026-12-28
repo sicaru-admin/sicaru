@@ -5,6 +5,7 @@ import { getProducts } from "@/lib/data/products";
 
 export const metadata: Metadata = {
   title: "Nuestros Productos",
+  alternates: { canonical: "/productos" },
   description:
     "Explora productos profesionales de belleza seleccionados por Sicarú. Tratamientos, coloración, styling y cuidado capilar con asesoría cercana.",
 };
